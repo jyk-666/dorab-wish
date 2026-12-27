@@ -191,8 +191,8 @@ a{color:inherit;}
 
 /* ============ 角色 SVG 动画 ============ */
 #armL,#armR{transform-box:view-box;transition:transform .36s cubic-bezier(.3,1.4,.5,1);}
-#armL{transform-origin:138px 330px;}
-#armR{transform-origin:282px 330px;}
+#armL{transform-origin:124px 332px;}
+#armR{transform-origin:296px 332px;}
 #head{transform-box:view-box;transform-origin:210px 285px;transition:transform .3s ease;}
 #eyes{transform-box:view-box;transform-origin:210px 134px;animation:blink 4.6s ease-in-out infinite;}
 @keyframes blink{0%,93%,100%{transform:scaleY(1);}96%,98%{transform:scaleY(.08);}}
@@ -466,7 +466,7 @@ a{color:inherit;}
       <stop offset=".62" stop-color="#fbfdff"/>
       <stop offset="1" stop-color="#e2eefc"/>
     </linearGradient>
-    <linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="0" y1="282" x2="0" y2="442">
+    <linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="0" y1="282" x2="0" y2="446">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset=".64" stop-color="#f8fcff"/>
       <stop offset="1" stop-color="#dcebfa"/>
@@ -481,11 +481,11 @@ a{color:inherit;}
       <stop offset=".45" stop-color="#ef4149"/>
       <stop offset="1" stop-color="#c91f2f"/>
     </linearGradient>
-    <linearGradient id="gArmL" gradientUnits="userSpaceOnUse" x1="138" y1="330" x2="98" y2="356">
+    <linearGradient id="gArmL" gradientUnits="userSpaceOnUse" x1="124" y1="332" x2="84" y2="358">
       <stop offset="0" stop-color="#58c9ff"/>
       <stop offset="1" stop-color="#1688e2"/>
     </linearGradient>
-    <linearGradient id="gArmR" gradientUnits="userSpaceOnUse" x1="282" y1="330" x2="322" y2="356">
+    <linearGradient id="gArmR" gradientUnits="userSpaceOnUse" x1="296" y1="332" x2="336" y2="358">
       <stop offset="0" stop-color="#58c9ff"/>
       <stop offset="1" stop-color="#1688e2"/>
     </linearGradient>
@@ -494,7 +494,7 @@ a{color:inherit;}
       <stop offset=".5" stop-color="#ffd64b"/>
       <stop offset="1" stop-color="#df9700"/>
     </radialGradient>
-    <radialGradient id="gPocket" gradientUnits="userSpaceOnUse" cx="210" cy="386" r="68">
+    <radialGradient id="gPocket" gradientUnits="userSpaceOnUse" cx="210" cy="388" r="74">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset=".55" stop-color="#f5faff"/>
       <stop offset="1" stop-color="#cfe3f7"/>
@@ -522,25 +522,18 @@ a{color:inherit;}
       <stop offset=".45" stop-color="#152747"/>
       <stop offset="1" stop-color="#070e1e"/>
     </radialGradient>
-    <radialGradient id="gShadow" gradientUnits="userSpaceOnUse" cx="210" cy="486" r="132">
+    <radialGradient id="gShadow" gradientUnits="userSpaceOnUse" cx="210" cy="486" r="138">
       <stop offset="0" stop-color="#03102e" stop-opacity=".62"/>
       <stop offset=".6" stop-color="#03102e" stop-opacity=".3"/>
       <stop offset="1" stop-color="#03102e" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="dClipHead"><circle cx="210" cy="160" r="122"/></clipPath>
-    <clipPath id="dClipBody"><ellipse cx="210" cy="352" rx="90.5" ry="102.5"/></clipPath>
-    <clipPath id="dClipBelly"><ellipse cx="210" cy="361" rx="72" ry="80"/></clipPath>
-    <clipPath id="dClipPocket"><path d="M150 378 Q210 363 270 378 A60 54 0 0 1 150 378 Z"/></clipPath>
+    <clipPath id="dClipBody"><ellipse cx="210" cy="355" rx="99.5" ry="104.5"/></clipPath>
+    <clipPath id="dClipBelly"><ellipse cx="210" cy="364" rx="81" ry="82"/></clipPath>
+    <clipPath id="dClipPocket"><path d="M144 380 Q210 364 276 380 A66 57 0 0 1 144 380 Z"/></clipPath>
   </defs>
 
-  <ellipse cx="210" cy="486" rx="132" ry="16" fill="url(#gShadow)"/>
-
-  <!-- 尾巴 -->
-  <g class="tail">
-    <circle cx="305" cy="431" r="18.5" fill="url(#gRed)" stroke="#11346b" stroke-width="5"/>
-    <ellipse cx="300" cy="424" rx="5.5" ry="3.5" fill="#fff" opacity=".65"/>
-    <path d="M291 441 Q305 448 319 440" fill="none" stroke="#9f1726" stroke-width="4" stroke-linecap="round" opacity=".4"/>
-  </g>
+  <ellipse cx="210" cy="486" rx="138" ry="16" fill="url(#gShadow)"/>
 
   <!-- 脚和腿 -->
   <g class="legs">
@@ -554,43 +547,50 @@ a{color:inherit;}
     <path d="M227 447 q11 -9 24 -8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
   </g>
 
-  <!-- 身体 -->
-  <ellipse cx="210" cy="352" rx="93" ry="105" fill="url(#gBody)" stroke="#11346b" stroke-width="5.5"/>
-  <g clip-path="url(#dClipBody)">
-    <ellipse cx="262" cy="414" rx="72" ry="86" fill="#0758a6" opacity=".22"/>
-    <path d="M129 322 Q116 350 131 384" fill="none" stroke="#c3f3ff" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+  <!-- 尾巴（画在脚前、身体后，避免被胖身体和脚遮没） -->
+  <g class="tail">
+    <circle cx="302" cy="431" r="19" fill="url(#gRed)" stroke="#11346b" stroke-width="5"/>
+    <ellipse cx="296" cy="424" rx="5.5" ry="3.5" fill="#fff" opacity=".65"/>
+    <path d="M288 441 Q302 448 316 440" fill="none" stroke="#9f1726" stroke-width="4" stroke-linecap="round" opacity=".4"/>
   </g>
-  <ellipse cx="210" cy="361" rx="72" ry="80" fill="url(#gBelly)"/>
+
+  <!-- 身体 -->
+  <ellipse cx="210" cy="355" rx="102" ry="107" fill="url(#gBody)" stroke="#11346b" stroke-width="5.5"/>
+  <g clip-path="url(#dClipBody)">
+    <ellipse cx="264" cy="420" rx="76" ry="88" fill="#0758a6" opacity=".22"/>
+    <path d="M126 322 Q111 352 126 386" fill="none" stroke="#c3f3ff" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+  </g>
+  <ellipse cx="210" cy="364" rx="81" ry="82" fill="url(#gBelly)"/>
   <g clip-path="url(#dClipBelly)">
-    <ellipse cx="240" cy="424" rx="52" ry="30" fill="#b5d4ef" opacity=".35"/>
-    <path d="M153 342 Q160 302 205 284" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+    <ellipse cx="244" cy="428" rx="56" ry="30" fill="#b5d4ef" opacity=".35"/>
+    <path d="M146 342 Q153 300 206 283" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
   </g>
 
   <!-- 四次元口袋 -->
   <g id="pocketG" class="pocket">
-    <path d="M150 378 Q210 363 270 378 A60 54 0 0 1 150 378 Z" fill="url(#gPocket)"/>
+    <path d="M144 380 Q210 364 276 380 A66 57 0 0 1 144 380 Z" fill="url(#gPocket)"/>
     <g clip-path="url(#dClipPocket)">
-      <path d="M150 378 Q210 363 270 378 L270 391 Q210 375 150 391 Z" fill="#9bbcdd" opacity=".5"/>
-      <ellipse cx="210" cy="430" rx="52" ry="17" fill="#7fa8d2" opacity=".35"/>
+      <path d="M144 380 Q210 364 276 380 L276 393 Q210 377 144 393 Z" fill="#9bbcdd" opacity=".5"/>
+      <ellipse cx="210" cy="433" rx="58" ry="18" fill="#7fa8d2" opacity=".35"/>
     </g>
-    <path d="M150 378 Q210 363 270 378 A60 54 0 0 1 150 378 Z" fill="none" stroke="#12457f" stroke-width="4.6" stroke-linejoin="round"/>
-    <path d="M164 383 Q210 371 256 383" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M144 380 Q210 364 276 380 A66 57 0 0 1 144 380 Z" fill="none" stroke="#12457f" stroke-width="4.6" stroke-linejoin="round"/>
+    <path d="M159 385 Q210 371 261 385" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
   </g>
 
   <!-- 手臂 -->
   <g id="armL">
-    <line x1="138" y1="330" x2="102" y2="354" stroke="#11346b" stroke-width="45" stroke-linecap="round"/>
-    <line x1="138" y1="330" x2="102" y2="354" stroke="url(#gArmL)" stroke-width="34" stroke-linecap="round"/>
-    <circle cx="95" cy="362" r="25" fill="url(#gBelly)" stroke="#11346b" stroke-width="5"/>
-    <ellipse cx="95" cy="371" rx="16" ry="8" fill="#bdd7ef" opacity=".55"/>
-    <path d="M80 355 q6 -9 16 -11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <line x1="124" y1="332" x2="88" y2="356" stroke="#11346b" stroke-width="45" stroke-linecap="round"/>
+    <line x1="124" y1="332" x2="88" y2="356" stroke="url(#gArmL)" stroke-width="34" stroke-linecap="round"/>
+    <circle cx="81" cy="364" r="25" fill="url(#gBelly)" stroke="#11346b" stroke-width="5"/>
+    <ellipse cx="81" cy="373" rx="16" ry="8" fill="#bdd7ef" opacity=".55"/>
+    <path d="M66 357 q6 -9 16 -11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
   </g>
   <g id="armR">
-    <line x1="282" y1="330" x2="318" y2="354" stroke="#11346b" stroke-width="45" stroke-linecap="round"/>
-    <line x1="282" y1="330" x2="318" y2="354" stroke="url(#gArmR)" stroke-width="34" stroke-linecap="round"/>
-    <circle cx="325" cy="362" r="25" fill="url(#gBelly)" stroke="#11346b" stroke-width="5"/>
-    <ellipse cx="325" cy="371" rx="16" ry="8" fill="#bdd7ef" opacity=".55"/>
-    <path d="M340 355 q-6 -9 -16 -11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <line x1="296" y1="332" x2="332" y2="356" stroke="#11346b" stroke-width="45" stroke-linecap="round"/>
+    <line x1="296" y1="332" x2="332" y2="356" stroke="url(#gArmR)" stroke-width="34" stroke-linecap="round"/>
+    <circle cx="339" cy="364" r="25" fill="url(#gBelly)" stroke="#11346b" stroke-width="5"/>
+    <ellipse cx="339" cy="373" rx="16" ry="8" fill="#bdd7ef" opacity=".55"/>
+    <path d="M354 357 q-6 -9 -16 -11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
   </g>
 
   <!-- 头 -->
